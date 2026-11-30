@@ -19,8 +19,8 @@
     client: "penelope",                      // must match the folder name and clients.json
     token: "Kc26MpzI0lxGdaim1WT9WucXh0UbXwFh",       // must match clients.json
     firstName: "Penelope",
-    bonusWeek: false,                        // one week of ad support (Jan 14 to 21)
-    // digitalSeroUrl: "",                   // paste her DigitalSero link here once you have it
+    bonusWeek: false,                        // no bonus week (confirmed Nov 30): one week of ad support, Jan 14 to 21
+    digitalSeroUrl: "https://whitneybateson.digitalsero.app/clients/onboarding/7b9c0cf2-fd62-4812-b876-07f369cd438a",
     commandCenterUrl: "#",                   // paste her Funnel Command Center link; the button unlocks on handoff day
     showReview: false,                       // hides the "Ready for your review" card until there's something to review
     reviewLinks: {
@@ -52,7 +52,10 @@
 
     copy: {
       // Step 1 only lists access items, so this is where her intake deadline shows up
-      accessIntro: "Along with your onboarding questionnaire (also due Thu, Dec 3)"
+      accessIntro: "Along with your onboarding questionnaire (also due Thu, Dec 3)",
+      // She already uses Kit, so Step 1 names it instead of a generic email platform
+      emailItem: "Kit access",
+      emailShort: "Add admin@whitneybateson.com as a user on your Kit account."
     }
   };
 </script>
