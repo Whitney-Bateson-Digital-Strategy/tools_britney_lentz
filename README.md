@@ -27,6 +27,8 @@ checkmarks are saved as rows in a Notion database.
 | `api/submit.js` | Saves a form or checkmark to Notion |
 | `api/status.js` | Tells the page what's already been submitted, so it matches on every device |
 | `api/_notion.js` | Shared Notion helper |
+| `api/wrike.js` | Reads a client's Wrike folder and returns her dates, received items and review links |
+| `assets/roadmap-live.js` | Loader for pages that follow Wrike. Fetches from `api/wrike.js`, then loads `roadmap.js` |
 | `clients.json` | Each client's name and private key (the key is also in their page) |
 | `.env.example` | The two secrets Vercel needs |
 
@@ -108,6 +110,53 @@ The page tidies itself as she moves along, so the current step stays near the to
   "Show them" button.
 - From handoff day on, Step 1 hides once it's done, and the intro at the top says her funnel is
   built. Change that line with `copy.introHandoff`.
+
+## Live pages: let Wrike drive the roadmap
+A page can follow the client's Wrike folder, so dates, received items and review links don't have to be
+edited here during the build. Her settings file stays as the fallback: if Wrike can't be reached, the page
+shows what's in the file.
+
+### One-time setup
+1. In Wrike, open **Apps & Integrations → API**, create an app, and generate a **permanent access token**.
+2. In Vercel, add it as the environment variable `WRIKE_TOKEN` and redeploy.
+   (Accounts on Wrike's EU data center also set `WRIKE_HOST` to `app-eu.wrike.com`.)
+
+### Switching a client on
+1. In `clients.json`, add her Wrike folder: `"wrike": "4611497629"`. Use the number at the end of her
+   folder's link (`open.htm?id=...`), or the folder's API id.
+2. In her `index.html`, change the last script from `/assets/roadmap.js` to `/assets/roadmap-live.js`.
+
+### What the page reads from Wrike
+It goes by the step number in each task title (the `dfy-wrike-project-setup` naming).
+
+| Wrike task | What it sets on the page |
+|---|---|
+| `02b` access due | The Step 1 due date. Marked Completed: email, website, Facebook and the acknowledgement show as received |
+| `05c` email platform (only if she has one) | Marked Completed: the email item shows as received. Until then it stays open, even if `02b` is done |
+| `04` direction delivered | The date it arrives. Marked Completed: the "Ready for your review" card turns on. Link in the description: her direction doc |
+| `05` direction approved | Her approval due date |
+| `08` lead magnet and emails delivered | The date they arrive. Links in the description: her lead magnet and email doc |
+| `09` revisions and Zapier due | Her revisions due date. Marked Completed: Zapier shows as received |
+| `12` handoff | Handoff date. Links in the description: Command Center, opt-in page, thank you page |
+| `13` funnel edits due | Her funnel edits due date |
+| `14` funnel complete, ads on | The complete and ads-on dates |
+| `15c` recap sent | The recap date |
+
+Links go in the task description, one per line. Label them so the page knows which is which:
+
+```
+Lead magnet: https://...
+Emails: https://...
+Command Center: https://...
+Opt-in: https://...
+Thank you: https://...
+```
+A single unlabeled link on `04` is the direction doc, on `08` the combined lead magnet and emails link, and on
+`12` the Command Center. Links on a line starting with `SOPs:` are ignored.
+
+Wrike only ever switches things on. Anything set to `true` or filled in in her settings file stays that way,
+so one-off items (like website access arriving before the rest) can still be ticked in the file.
+Wording, `away` notes, `pause`, `bonusWeek`, the DigitalSero link and `finale` still live in the settings file.
 
 ## After the ads go on: the finale page
 Add `finale` to a client's settings and, from her `adsOn` date, her link shows a "your funnel is live" page
