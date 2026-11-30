@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Penelope's Funnel Roadmap | Whitney Bateson Digital Strategy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/roadmap.css">
+</head>
+<body>
+<script>
+  // Penelope's settings. The design and wording live in /assets (shared by every client).
+  // Penelope Henderson (Nutrition 2 Nourish & Flourish), UK-based children's nutritionist.
+  // Bought through the Black Friday offer on Nov 20. Kit for email, WordPress for her website.
+  // This page follows her Wrike folder (clients.json), so dates, received items and links update from there.
+  window.ROADMAP = {
+    client: "penelope",                      // must match the folder name and clients.json
+    token: "Kc26MpzI0lxGdaim1WT9WucXh0UbXwFh",       // must match clients.json
+    firstName: "Penelope",
+    bonusWeek: false,                        // one week of ad support (Jan 14 to 21)
+    // digitalSeroUrl: "",                   // paste her DigitalSero link here once you have it
+    commandCenterUrl: "#",                   // paste her Funnel Command Center link; the button unlocks on handoff day
+    showReview: false,                       // hides the "Ready for your review" card until there's something to review
+    reviewLinks: {
+      direction: "#",                        // lead magnet direction doc
+      lmemail: "#"                           // lead magnet + email sequence
+    },
+
+    // Mark each item true once it's in. When the first four are all true, Step 1 hides itself.
+    // Website (WordPress) and Kit access still showed as pending in Notion on Nov 30.
+    received: { email: false, web: false, fb: false, ack: false, zap: false },
+
+    // Fallback dates, matching her Wrike project (Nov 30). Ads live Thu, Jan 14.
+    // The holiday break (Dec 24 to Jan 1) falls inside her lead magnet and email review window.
+    dates: {
+      access: "2026-12-03",            // acknowledge timeline, WordPress + Kit access, Facebook, onboarding questionnaire
+      directionArrives: "2026-12-09",  // we send the lead magnet direction
+      directionDue: "2026-12-10",      // she approves the direction (1 business day, so the lead magnet and emails land before the break)
+      lmArrives: "2026-12-18",         // we send the lead magnet + emails
+      revisionsDue: "2027-01-04",      // her revisions + Zapier due (first day back from the break)
+      handoff: "2027-01-11",           // funnel handoff, Command Center opens
+      editsDue: "2027-01-13",          // her funnel edits due
+      complete: "2027-01-14",          // final fixes done (same day ads go live)
+      adsOn: "2027-01-14"              // ads go live, ad support Jan 14 to 21, recap Jan 21
+    },
+
+    // The holiday break falls inside her review window for the lead magnet and emails
+    away: { start: "2026-12-24", end: "2027-01-01", back: "2027-01-04", reason: "the holidays",
+            note: "Your revisions are due the day we're back, Mon, Jan 4." },
+
+    copy: {
+      // Step 1 only lists access items, so this is where her intake deadline shows up
+      accessIntro: "Along with your onboarding questionnaire (also due Thu, Dec 3)"
+    }
+  };
+</script>
+<script src="/assets/roadmap-live.js"></script>
+</body>
+</html>

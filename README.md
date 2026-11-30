@@ -23,6 +23,7 @@ checkmarks are saved as rows in a Notion database.
 | `kristie/index.html` | Kristie's settings |
 | `kelsey/index.html` | Kelsey's settings (Restore Family Therapy) |
 | `maryellen/index.html` | Mary Ellen's settings (Mary Ellen B Nutrition Therapy) |
+| `penelope/index.html` | Penelope's settings (Nutrition 2 Nourish & Flourish; follows her Wrike folder) |
 | `sara/index.html` | Sara Kahn's String → Kit migration roadmap (a standalone page, not a DFY funnel; its settings and script are both in the file) |
 | `api/submit.js` | Saves a form or checkmark to Notion |
 | `api/status.js` | Tells the page what's already been submitted, so it matches on every device |
