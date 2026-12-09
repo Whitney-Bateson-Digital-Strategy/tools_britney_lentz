@@ -19,12 +19,14 @@
     firstName: "Tracy",
     bonusWeek: false,                        // standard one week of ad support, no bonus week
     digitalSeroUrl: "https://whitneybateson.digitalsero.app/clients/onboarding/95b57b68-d8ca-4780-a7c4-07d799f7f2d5",
-    commandCenterUrl: "#",                   // paste her Funnel Command Center link; the button unlocks on handoff day
+    commandCenterUrl: "https://meteor-piranha-968.notion.site/Funnel-Command-Center-Tracy-C-43024a1f47f1812ca94bff81e95347a9",  // her Funnel Command Center; the button unlocks on handoff day
     showReview: true,                        // shows the "Ready for your review" card
     reviewLinks: {
       direction: "#",                        // lead magnet direction doc
       leadMagnet: "https://canva.link/er9ss3bdjzfbjq8",  // lead magnet (Canva)
-      emails: "https://docs.google.com/document/d/1aGfLW978RR_op7U8zbtHcPB7SB2AjgsSFhSs3wHQ0xk/edit?usp=sharing"  // email sequence (Google Doc)
+      emails: "https://docs.google.com/document/d/1aGfLW978RR_op7U8zbtHcPB7SB2AjgsSFhSs3wHQ0xk/edit?usp=sharing",  // email sequence (Google Doc)
+      optIn: "https://tracy-colin-ms-rdn-ld.kit.com/5eb4c164c7",       // organic opt-in page (Kit)
+      thankYou: "https://myfoodmychoicenutrition.com/thanks/"          // thank you page (WordPress)
     },
 
     // Mark each item true once it's in. When the first four are all true, Step 1 hides itself.
@@ -42,10 +44,17 @@
       adsOn: "2026-12-14"              // she turns ads on, ad support starts (tentative; recap Dec 21)
     },
 
-    copy: {
-      // Shown in the "Ready for your review" card
-      reviewNote: "<strong>A little extra time.</strong> We got your lead magnet and emails to you a day later than planned, so your feedback is now due <strong>Wed, Nov 25</strong>. Your funnel handoff is still <strong>Tue, Dec 8</strong>."
+    // From ads-on day (Dec 14) the page becomes her "your funnel is live" page. Opt-in, thank you page
+    // and email doc come from reviewLinks above. Add recap: "<link>" once her recap is ready.
+    finale: {
+      links: {
+        pdf: "https://myfoodmychoicenutrition.com/wp-content/uploads/2026/12/Keep-the-White-Rice-.pdf",
+        canva: "https://canva.link/er9ss3bdjzfbjq8",
+        adCreative: "https://canva.link/zlak78fk6i4xf8o"
+      }
     },
+
+    // The Nov 25 "a little extra time" review note was removed at handoff (Dec 8); it no longer applies.
 
     // Why some windows are longer than usual
     away: [
