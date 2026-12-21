@@ -21,10 +21,13 @@
     bonusWeek: false,                        // one week of ad support (Jan 14 to 21); bonus week not confirmed
     digitalSeroUrl: "https://whitneybateson.digitalsero.app/clients/onboarding/f3420822-7d1b-4704-9b17-8e22344abd45",
     commandCenterUrl: "#",                   // paste her Funnel Command Center link; the button unlocks on handoff day
-    showReview: false,                       // hides the "Ready for your review" card until there's something to review
+    showReview: true,                        // shows the "Ready for your review" card
     reviewLinks: {
       direction: "#",                        // lead magnet direction doc
-      lmemail: "#"                           // lead magnet + email sequence
+      leadMagnet: "https://canva.link/i272q9arhz1nit9",  // lead magnet (Canva)
+      emails: "https://docs.google.com/document/d/1RT0Z3x4JWC3Il4kBoz35Ue-sKD6WO84FwG9dyCZekT0/edit?usp=sharing",  // email sequence (Google Doc)
+      // Her lead magnet is in Canva, so step 1 shows Canva's comment steps
+      commentPath: "<b>click the spot you want to change</b> → <b>Comment</b> (speech bubble) → <b>type your comment</b> → <b>Comment</b>"
     },
 
     // Mark each item true once it's in. When the first four are all true, Step 1 hides itself.
@@ -36,7 +39,7 @@
       access: "2026-12-03",            // acknowledge timeline, Squarespace access, Facebook, choose email platform
       directionArrives: "2026-12-07",  // we send the lead magnet direction
       directionDue: "2026-12-09",      // she approves the direction
-      lmArrives: "2026-12-21",         // we send the lead magnet + emails
+      lmArrives: "2026-12-21",         // we sent the lead magnet + emails
       revisionsDue: "2027-01-04",      // her revisions + Zapier due (first day back from the break)
       handoff: "2027-01-11",           // funnel handoff, Command Center opens
       editsDue: "2027-01-13",          // her funnel edits due
