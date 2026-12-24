@@ -15,7 +15,7 @@
   "rewrites": [
     {
       "source": "/p/:key",
-      "destination": "/portal/index.html"
+      "destination": "/portal"
     }
   ]
 }
