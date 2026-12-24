@@ -60,5 +60,9 @@
     "name": "Penelope Henderson",
     "token": "Kc26MpzI0lxGdaim1WT9WucXh0UbXwFh",
     "wrike": "4611301290"
+  },
+  "test": {
+    "name": "Test Client",
+    "token": "kGT1ps4BDueYZFKdVU0hsGnIOK3HACDA"
   }
 }

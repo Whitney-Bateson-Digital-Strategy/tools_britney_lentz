@@ -1,6 +1,7 @@
 // POST /api/submit
 // Saves a form submission (or an access checkmark) as a new row in the Notion database.
 const { notion, textChunks, FORM_NAMES, ACCESS_NAMES, findClient } = require("./_notion");
+const { tellAirtable } = require("./_airtable");
 
 module.exports = async (req, res) => {
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
@@ -40,6 +41,7 @@ module.exports = async (req, res) => {
       properties,
       children
     });
+    await tellAirtable(slug, form, item, answers);   // checks the matching box in Airtable; never blocks the save
     return res.status(200).json({ ok: true });
   } catch (err) {
     console.error(err);

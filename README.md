@@ -24,8 +24,10 @@ checkmarks are saved as rows in a Notion database.
 | `kelsey/index.html` | Kelsey's settings (Restore Family Therapy) |
 | `maryellen/index.html` | Mary Ellen's settings (Mary Ellen B Nutrition Therapy) |
 | `penelope/index.html` | Penelope's settings (Nutrition 2 Nourish & Flourish; follows her Wrike folder) |
+| `test/index.html` | Not a real client. Test page tied to the TEST CLIENT row in Airtable |
 | `sara/index.html` | Sara Kahn's String → Kit migration roadmap (a standalone page, not a DFY funnel; its settings and script are both in the file) |
 | `api/submit.js` | Saves a form or checkmark to Notion |
+| `api/_airtable.js` | Checks the matching box in Airtable when a client finishes a step |
 | `api/status.js` | Tells the page what's already been submitted, so it matches on every device |
 | `api/_notion.js` | Shared Notion helper |
 | `api/wrike.js` | Reads a client's Wrike folder and returns her dates, received items and review links |
@@ -158,6 +160,22 @@ A single unlabeled link on `04` is the direction doc, on `08` the combined lead 
 Wrike only ever switches things on. Anything set to `true` or filled in in her settings file stays that way,
 so one-off items (like website access arriving before the rest) can still be ticked in the file.
 Wording, `away` notes, `pause`, `bonusWeek`, the DigitalSero link and `finale` still live in the settings file.
+
+## Airtable: checking off steps
+When a client finishes a step on her roadmap, the matching box on her **Funnel Builds** row in Airtable
+(the DFY Funnel Leads base) gets checked. Everything still saves to Notion first.
+
+| On the roadmap | Box in Airtable |
+|---|---|
+| Lead magnet direction sent (unless she asks to talk through a different direction) | Direction approved |
+| Lead magnet and email review sent | Revisions received |
+| Zapier access ticked | Zapier received |
+| Funnel edits sent | Funnel edits received |
+
+- Setup: in Vercel, add the environment variable `AIRTABLE_ROADMAP_WEBHOOK` (the webhook link from the
+  "Roadmap update" automation in Airtable) and redeploy. Without it, the pages work as before.
+- Her row is found by its **Roadmap page** link, so that link has to end in her folder name.
+- It only ever checks boxes. Unticking on the roadmap doesn't uncheck Airtable.
 
 ## After the ads go on: the finale page
 Add `finale` to a client's settings and, from her `adsOn` date, her link shows a "your funnel is live" page
