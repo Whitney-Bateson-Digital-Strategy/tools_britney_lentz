@@ -214,4 +214,5 @@ her stage, what she needs to do, her dates and her links. There are no client fi
 | `api/portal.js` | Reads her row from Airtable. Saves forms and ticks to Notion, then checks the matching box |
 
 - Setup: add `AIRTABLE_TOKEN` in Vercel (read and write records, DFY Funnel Leads base only).
+- Her page switches to the support-ended version when `Recap link` is filled in. The Recap email automation sends at the same time.
 - Team time off is the `AWAY` list at the top of `api/portal.js`. It shows for every client.
