@@ -23,6 +23,8 @@
     const accessIn = allAccess(d);
     const started = accessIn && done.schedule;
     const live = !!(d.complete || (on.funnel && done.edits && D.adsOn && D.adsOn <= today));
+    // Support is over the day after her recap (or she's marked Complete with no recap date)
+    const ended = live && (D.recap ? D.recap < today : !!d.complete);
     const stage = live ? 4 : on.funnel ? 3 : done.revisions ? 2 : done.direction || on.direction || started ? 1 : 0;
     const acts = []; let due = "";
     const add = (when, a) => { if (when && (!due || when < due)) due = when; acts.push(a); };
@@ -58,7 +60,7 @@
         : !on.funnel ? ["We have your edits, and we're building your pages and ads. ", by(D.handoff, "We'll email you", "as soon as your funnel is ready")]
         : ["We have your edits, and we're making the final changes. ", D.adsOn ? `As of right now, your ads are set to go live on <b>${long(D.adsOn)}</b>. You can turn them on yourself, or we can do it for you. Just email us which you'd prefer.` : "We'll email you when your ads are ready to go live."];
     }
-    return { today, stage, live, acts, due, late: !!(due && due < today), quiet, needZap };
+    return { today, stage, live, ended, acts, due, late: !!(due && due < today), quiet, needZap };
   }
 
   // ---- Forms (same questions as the current roadmap) ----
@@ -120,12 +122,39 @@
       ${F ? `<form class="form" id="form-${a.form}" data-step="${a.form}" novalidate hidden><h3>${F.title}</h3>${F.html || ""}${F.fields.map((f, i) => field(f, `${a.form}-${i}`)).join("")}<p class="msg" role="alert"></p><div class="bt" style="margin-top:16px"><button class="b go">${F.send}</button></div></form>` : ""}<p class="msg" role="alert" data-err="${a.id}"></p></li>`;
   }
 
+  // ---- After support ends: her links, what to do now, and ways to keep working together ----
+  function endPage(d, s, name) {
+    const L = d.links, cc = link(L.commandCenter);
+    const tiles = [["Opt-in page", "Where new subscribers sign up. Share it anywhere: your website, newsletter, or email signature.", L.optIn, "Open page"],
+      ["Thank you page", "What people see right after they sign up.", L.thankYou, "Open page"],
+      ["Lead magnet PDF", "The file your welcome emails link to.", L.pdf, "Open PDF"],
+      ["Lead magnet in Canva", "Where you edit the design and wording. Before you change it, watch the steps in your Command Center for updating your PDF.", L.leadMagnet, "Edit in Canva"],
+      ["Welcome emails", "The doc with your email copy.", L.emails, "Open emails"],
+      ["Ad images", "Your ads in Canva, ready to change or refresh.", L.adImages, "Edit in Canva"],
+      ["Your recap", "Your results from ad support, and what we recommend next.", L.recap, "Read your recap"]].filter(t => link(t[2]));
+    const mailBtn = (t, subject) => `<a class="b" href="mailto:${EMAIL}?subject=${encodeURIComponent(subject)}">${t}</a>`;
+    const offers = [["Keep us on your ads", "We manage your ads month to month, so you don't have to watch the numbers or decide what to change.", mailBtn("Email Priscilla", "Ongoing ad support")],
+      ["Build another funnel", "A new lead magnet, emails, and ads for a different offer or audience.", mailBtn("Email Priscilla", "Another funnel")],
+      ["Get found on Google", "SEO support that helps people find your website without an ad.", btn("See SEO services", "https://offers.whitneybateson.com/seo-services/")],
+      ["Talk it through one-on-one", "A coaching call to plan your marketing or get answers about your funnel.", btn("Book a call", "https://whitneybateson.as.me/coaching-call")]];
+    const ds = dates(d, s);
+    return `<header class="top"><div class="in"><p class="brand">Whitney Bateson Digital Strategy</p><h1>Your funnel is up and running, ${name}!</h1>
+      <p>${d.dates.recap ? `Your ad support wrapped up on ${long(d.dates.recap)}. ` : ""}Here's everything we built, and where you can go from here.</p></div></header>
+    <main class="in"><section class="card quiet" id="card" tabindex="-1"><h2>Start with your Command Center</h2><p>${cc ? "It has every piece of your funnel, with short videos that show you how each one works and how to make changes." : `Need a file or a walkthrough? Email ${mail} and we'll send you the link.`}</p>${cc ? `<div class="bt" style="margin-top:18px">${btn("Open your Command Center", cc, 1)}</div>` : ""}</section>
+      ${tiles.length ? `<section class="sec"><h2>Your links</h2><ul class="acts">${tiles.map(t => `<li><div class="act"><div><b>${t[0]}</b><span class="d">${t[1]}</span></div><div class="bt">${btn(t[3], t[2])}</div></div></li>`).join("")}</ul></section>` : ""}
+      <section class="sec"><h2>What to do from here</h2><ul class="plain"><li><b>Keep your ads on for at least three months.</b> They need time to reach enough people before you can tell what's working.</li><li><b>Wait for 300 to 400 new subscribers before you change your ads.</b> Then look at your cost per subscriber, and how many people open and click your emails.</li><li><b>Use your ads course when you're ready to make a change.</b> <a href="https://tools.whitneybateson.com/ads/course-login/" target="_blank" rel="noopener noreferrer">Go to Ads Made Simple</a>.</li></ul></section>
+      <section class="next"><h2>Want our help with what's next?</h2><ul>${offers.map(o => `<li><h3>${o[0]}</h3><p>${o[1]}</p>${o[2]}</li>`).join("")}</ul><p class="alt">Not sure which one fits? Email ${mail} and tell us what you're working on.</p></section>
+      ${ds.length ? `<section class="sec more"><details><summary>See your project timeline</summary><div><ul class="list">${ds.map(x => `<li><span class="w">${short(x[1])}</span><span class="n">${x[2]}</span></li>`).join("")}</ul></div></details></section>` : ""}</main>
+    <footer class="foot"><div class="in"><p>Bookmark this page so it's easy to come back to. It's just for you, so please don't share the link.</p></div></footer>`;
+  }
+
   function view(d, now) {
     const s = read(d, now), L = d.links, name = esc(d.firstName), n = s.acts.length;
+    if (s.ended) return endPage(d, s, name);
     const away = (d.away || []).find(a => { const w = parse(a.start); w.setDate(w.getDate() - 7); return iso(w) <= s.today && s.today < a.back; });
     const cc = (d.ready.funnel || d.complete) && link(L.commandCenter);
     const support = s.live && d.dates.recap && s.today <= d.dates.recap;
-    const links = [["Lead magnet direction", L.direction, d.ready.direction], ["Lead magnet", L.leadMagnet, d.ready.lm], ["Emails", L.emails, d.ready.lm], ["Opt-in page", L.optIn, d.ready.funnel], ["Thank you page", L.thankYou, d.ready.funnel], ["Funnel Command Center", L.commandCenter, d.ready.funnel]].filter(x => (x[2] || d.complete) && link(x[1]));
+    const links = [["Lead magnet direction", L.direction, d.ready.direction], ["Lead magnet", L.leadMagnet, d.ready.lm], ["Emails", L.emails, d.ready.lm], ["Opt-in page", L.optIn, d.ready.funnel], ["Thank you page", L.thankYou, d.ready.funnel], ["Lead magnet PDF", L.pdf, s.live], ["Ad images", L.adImages, s.live], ["Your recap", L.recap, s.live], ["Funnel Command Center", L.commandCenter, d.ready.funnel]].filter(x => (x[2] || d.complete) && link(x[1]));
     const ds = dates(d, s);
 
     const card = s.live ? `<h2>Everything lives in your Command Center</h2><p>Your lead magnet, pages, emails, and ads are all there, with short videos that show you how each piece works.</p>${cc ? `<div class="bt" style="margin-top:18px">${btn("Open your Command Center", cc, 1)}</div>` : ""}

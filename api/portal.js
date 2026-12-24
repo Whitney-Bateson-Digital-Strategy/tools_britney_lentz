@@ -15,7 +15,7 @@ const F = {
   readyDirection: "fldBAc4Scc1WMZKT0", readyLm: "fldewz0FxOXTcmtad", readyFunnel: "fldSoQq2Vk7LGUskA"
 };
 const DATES = { access: "fldvbzvDcOyY8zAoO", directionSent: "fldVwJek3RExE3l9x", directionDue: "fld7PjVbnXajUcezu", lmSent: "fldvi4KrVjOGkKn6T", revisionsDue: "fldpgZzMqapOGprbC", handoff: "fld5aQyfNFvX1apKg", editsDue: "fldHwBKA35YRuKdaw", adsOn: "fldolrVvWxjrhZgC4", recap: "fldYyK93wwlS9xgF5" };
-const LINKS = { direction: "fldI3IE4aNrZOK414", leadMagnet: "fldDdSiwfq0JgjN8G", emails: "fld0roAXlz2wyIKgi", optIn: "fldofHp94avZs6wtO", thankYou: "fldkXEkNgGXtUckRz", commandCenter: "fldZsufePZufVk6ok", digitalSero: "flddyaA1vxvgcUxw8" };
+const LINKS = { direction: "fldI3IE4aNrZOK414", leadMagnet: "fldDdSiwfq0JgjN8G", emails: "fld0roAXlz2wyIKgi", optIn: "fldofHp94avZs6wtO", thankYou: "fldkXEkNgGXtUckRz", commandCenter: "fldZsufePZufVk6ok", digitalSero: "flddyaA1vxvgcUxw8", pdf: "fldkOwG7TNYgi8bjz", adImages: "fld3KYXiZyztnslbx", recap: "fldi9vWIS7ZQT21hY" };
 
 // step she finished -> [what it changes in Airtable, form name in Client Feedback, access item]
 const DIFFERENT = "I'd like to talk through a different direction";
