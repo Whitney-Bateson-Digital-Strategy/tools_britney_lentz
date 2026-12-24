@@ -134,10 +134,10 @@
       ["Welcome emails", "The doc with your email copy.", L.emails, "Open emails"],
       ["Ad images", "Your ads in Canva, ready to change or refresh.", L.adImages, "Edit in Canva"]].filter(t => link(t[2]));
     const mailBtn = (t, subject) => `<a class="b" href="mailto:${EMAIL}?subject=${encodeURIComponent(subject)}">${t}</a>`;
-    const offers = [["Keep us on your ads", "We manage your ads month to month, so you don't have to watch the numbers or decide what to change.", mailBtn("Email Priscilla", "Ongoing ad support")],
-      ["Build another funnel", "A new lead magnet, emails, and ads for a different offer or audience.", mailBtn("Email Priscilla", "Another funnel")],
+    const offers = [["Get a one-time ads review", "We'll look at your ads with you, explain what your numbers mean, and help you decide what to do next.", mailBtn("Email Priscilla", "One-time ads review")],
+      ["Build another funnel", "A new lead magnet, emails, and ads for a different offer or audience. Returning clients get a discount, so email Priscilla for your coupon code.", mailBtn("Get my coupon code", "Coupon code for another funnel")],
       ["Get found on Google", "SEO support that helps people find your website without an ad.", btn("See SEO services", "https://offers.whitneybateson.com/seo-services/")],
-      ["Talk it through one-on-one", "A coaching call to plan your marketing or get answers about your funnel.", btn("Book a call", "https://whitneybateson.as.me/coaching-call")]];
+      ["Book a coaching call with Whitney", "Talk one-on-one with Whitney to plan your marketing or get answers about your funnel.", btn("Book a call", "https://whitneybateson.as.me/coaching-call")]];
     const ds = dates(d, s);
     return `<header class="top"><div class="in"><p class="brand">Whitney Bateson Digital Strategy</p><h1>Your funnel is up and running, ${name}!</h1>
       <p>${d.dates.recap && d.dates.recap <= s.today ? `Your ad support wrapped up on ${long(d.dates.recap)}. ` : "Your ad support has wrapped up. "}Here's everything we built, and where you can go from here.</p></div></header>
