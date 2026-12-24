@@ -202,3 +202,17 @@ To see it before her ads-on date, add `?preview=finale` to her link (for example
   into Notion can be added later.
 - To get notified: in Notion, open the database → **•••** → **Automations** (or turn on
   notifications for new pages) so you hear about each submission.
+
+## Client portal (in progress, not live for any client)
+One page for every client at `/p/<her Airtable record ID>`. It reads her Funnel Builds row and works out what to show:
+her stage, what she needs to do, her dates and her links. There are no client files to edit.
+
+| File | What it does |
+|---|---|
+| `portal/index.html`, `portal/portal.css` | The page and its design |
+| `portal/portal.js` | The rules for what she sees at each point, plus the wording and forms |
+| `api/portal.js` | Reads her row from Airtable. Saves forms and ticks to Notion, then checks the matching box |
+
+- Setup: add `AIRTABLE_TOKEN` in Vercel (read and write records, DFY Funnel Leads base only).
+- Her page switches to the support-ended version when `Recap link` is filled in. The Recap email automation sends at the same time.
+- Team time off is the `AWAY` list at the top of `api/portal.js`. It shows for every client.
