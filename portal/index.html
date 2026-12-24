@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Your funnel | Whitney Bateson Digital Strategy</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/portal/portal.css">
+</head>
+<body>
+<div id="portal"><p class="in" style="padding-top:40px">Loading your page...</p></div>
+<script src="/portal/portal.js"></script>
+<script>
+(async function () {
+  const el = document.getElementById("portal"), key = location.pathname.split("/").pop();
+  const call = async body => {
+    const r = await fetch("/api/portal?key=" + encodeURIComponent(key), body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
+    if (!r.ok) throw new Error(r.status);
+    return r.json();
+  };
+  try { Portal.mount(el, await call(), { save: (step, answers) => call({ step, answers }) }); }
+  catch (e) { el.innerHTML = '<p class="in" style="padding-top:40px">We couldn\'t load your page. Please try again in a minute, or email <a href="mailto:admin@whitneybateson.com">admin@whitneybateson.com</a>.</p>'; }
+})();
+</script>
+</body>
+</html>
