@@ -69,7 +69,7 @@
   const FORMS = {
     schedule: d => ({ title: "Your schedule and how reviews work", send: "Approve my schedule", html: `
       <h4>Your dates</h4><ul>${mine(d).filter(x => x[1]).map(x => `<li><b>${long(x[1])}</b>: ${x[2]}</li>`).join("")}</ul><p>Getting us what we need on these days keeps your launch on track${d.dates.adsOn ? `, with your ads set to go live on ${long(d.dates.adsOn)}` : ""}.</p>
-      <h4>How reviews work</h4><p>${HELP.reviews(d)}</p><h4>Zapier and ad spend</h4><p>${HELP.costs}</p>`,
+      <h4>Reviewing your funnel</h4><p>${HELP.reviews(d)}</p><h4>Zapier &amp; your ad budget</h4><p>${HELP.costs}</p>`,
       fields: [{ k: "text", l: "Any dates that won't work?", h: "Let us know within two business days and we'll see what we can do. All good? Leave this blank." }, { k: "check", l: "I've read my schedule and how reviews work, and I'm ready to get started.", r: 1 }] }),
     direction: () => ({ title: "Your lead magnet direction", send: "Send my feedback", fields: [
       { k: "radio", l: "How do you feel about this direction?", r: 1, o: ["Love it, go ahead and build it", "Love it, with a few small tweaks", "I'd like to talk through a different direction"] },
@@ -80,16 +80,23 @@
       { k: "check", l: "This is my complete list of changes, and I'm ready for you to get to work.", r: 1 }] })
   };
   const HELP = {
-    reviews: d => `You get one round of revisions on your lead magnet and emails. Make your changes right in the files we share, then use the form on this page to tell us you're done. After your funnel is ready, you have ${d.dates.editsDue ? "until " + long(d.dates.editsDue) : "a couple of days"} to send any edits to your pages and ads.`,
-    costs: `You'll need a paid Zapier plan unless you're on GoHighLevel. Zapier sends the people who sign up through your ads to your email platform.</p>
-      <p>Zapier offers monthly and yearly plans. If you don't already have Zapier, we recommend the monthly plan, so you can pause it in the months you know you won't be running ads. Your Ads Made Simple course also has ideas for using Zapier in other parts of your business, so you can get more out of what you're paying for.</p>
-      <p>Your ad spend is separate and paid directly to Meta. We recommend starting at $5 a day.`,
-    support: d => `Ad support runs by email${d.dates.adsOn && d.dates.recap ? `, from the day your ads go live through your recap on ${long(d.dates.recap)}` : ""}. We'll help you understand how your ads are performing, answer questions if Meta flags an ad, and make sure your new subscribers are reaching your email platform. Priscilla replies within one business day.</p>
-      <p>Your funnel has one campaign, one audience, and three ads. At $5 a day, you'll typically see about 1 to 8 new subscribers a day, depending on your cost per lead.</p>
-      <p>We recommend leaving your ads, audience, and budget as they are until 300 to 400 people have signed up. That can take a few months, but it gives you enough information to decide what to change. For that reason, ad support doesn't include new ads, new audiences, or edits to your campaign once it's live.`,
-    course: `Your step-by-step ads course is ready whenever you are. It covers reading your results and making simple edits.</p>
-      <p>Your username is the email address you used to purchase your funnel. Your password is your last name, starting with a lowercase letter.</p>
-      <p><a href="https://tools.whitneybateson.com/ads/course-login/" target="_blank" rel="noopener noreferrer">Go to Ads Made Simple</a>. If you have trouble logging in, email us and we'll help.`
+    reviews: d => `We'll have a few opportunities for you to weigh in as we build your funnel!</p>
+      <p>You'll have one round of revisions on your lead magnet and emails. Simply make your edits directly in the files we share and use the form on this page to let us know when you're finished.</p>
+      <p>Once your full funnel is ready, you'll have ${d.dates.editsDue ? "until " + long(d.dates.editsDue) : "a couple of days"} to review your pages and ads and send us any final edits.`,
+    costs: `Zapier works behind the scenes to automatically send your new subscribers from your Meta ads to your email platform. Unless you're using GoHighLevel, you'll need a paid Zapier subscription.</p>
+      <p>If you're new to Zapier, we recommend starting with a monthly plan. This gives you the flexibility to pause your subscription during months when you're not running ads. We've also included ideas in your Ads Made Simple course for using Zapier in other areas of your business!</p>
+      <p>Your ad budget is separate and paid directly to Meta. We recommend starting at $5 per day.`,
+    support: d => `We'll be here to support you from launch day through your personalized recap${d.dates.recap ? " on " + long(d.dates.recap) : ""}!</p>
+      <p>Have questions about your results? Notice something odd in your ad account? Get a notification from Meta that you're not sure what to do with? <a href="mailto:${EMAIL}">Email Priscilla</a>, and she'll get back to you within one business day. We'll also make sure your new subscribers are successfully making their way into your email platform.</p>
+      <p>We've intentionally kept your campaign simple: one campaign, one audience, and three ads. At $5 per day, you can typically expect anywhere from 1 to 8 new subscribers a day, depending on your cost per lead.</p>
+      <p><b>Our biggest piece of advice? Give your funnel time to work!</b></p>
+      <p>We recommend keeping your campaign as-is until you've welcomed 300 to 400 new subscribers. This can take a few months, but it gives you a much better picture of what's working and where there might be opportunities to improve.</p>
+      <p>That's why our post-launch support focuses on monitoring, troubleshooting, and understanding your results rather than creating new ads, testing new audiences, or making changes to your live campaign.`,
+    course: `You don't need to become a Meta ads expert to manage your funnel moving forward!</p>
+      <p>Your step-by-step course is already available and will walk you through understanding your results, managing your ads, and making simple adjustments when the time comes.</p>
+      <ul><li><b>Username:</b> The email address you used to purchase your funnel</li><li><b>Password:</b> Your last name, starting with a lowercase letter</li></ul>
+      <p><a href="https://tools.whitneybateson.com/ads/course-login/" target="_blank" rel="noopener noreferrer">Access Ads Made Simple</a></p>
+      <p>Have trouble logging in? Just <a href="mailto:${EMAIL}">send us an email</a> and we'll get you squared away.`
   };
 
   // The four dates that are hers: [step, date, what to do, done?]
@@ -169,15 +176,15 @@
       : `<h2>Nothing needed from you right now</h2><p>${s.quiet.join("")}</p>`;
 
     return `<header class="top"><div class="in"><p class="brand">Whitney Bateson Digital Strategy</p><h1>${s.live ? `Your funnel is live, ${name}!` : `Hi, ${name}!`}</h1>
-      <p>${s.live ? "Your lead magnet, emails, and ads are up and running." : "Here's where your funnel stands."}</p>
+      <p>${s.live ? "Your lead magnet, emails, and ads are up and running." : "Welcome to your funnel headquarters! This is where you'll find everything you need throughout our time together, including your upcoming dates, action items, and project updates."}</p>
       ${away ? `<p class="away">${s.today < away.start ? "We'll be" : "We're"} out ${short(away.start)} to ${short(away.end)}. Replies pick back up ${long(away.back)}.</p>` : ""}
       <ol class="route" aria-label="Your project stages">${STAGES.map((t, i) => { const c = i < s.stage ? "done" : i === s.stage ? "now" : ""; return `<li class="${c}"${c === "now" ? ' aria-current="step"' : ""}>${pin(c)}${t}${c === "done" ? '<span class="sr"> (done)</span>' : ""}</li>`; }).join("")}</ol></div></header>
     <main class="in"><section class="card${n && !s.live ? "" : " quiet"}" id="card" tabindex="-1">${card}</section>
       ${ds.length ? `<section class="sec"><h2>${s.live ? "Your timeline" : "Your dates"}</h2><ul class="list">${ds.map(x => `<li><span class="w">${short(x[1])}</span><span class="n">${x[2]}${x[4] && !x[3] && !d.complete ? ' <span class="you">Your turn</span>' : ""}</span>${x[3] || (d.complete && x[1] < s.today) ? '<span class="ok">Done</span>' : x[4] && x[1] >= s.today ? cal(x[1], x[2]) : ""}</li>`).join("")}</ul></section>` : ""}
       ${links.length ? `<section class="sec"><h2>Your links</h2><ul class="list lk">${links.map(x => `<li><a href="${esc(x[1])}" target="_blank" rel="noopener noreferrer">${x[0]}</a></li>`).join("")}</ul></section>` : ""}
-      <section class="sec more"><h2>${s.live ? "What's next" : "Good to know"}</h2>
-        ${s.live ? "" : `<details><summary>How reviews work</summary><div><p>${HELP.reviews(d)}</p></div></details><details><summary>Zapier and ad spend</summary><div><p>${HELP.costs}</p></div></details>`}
-        <details><summary>Ad support</summary><div><p>${HELP.support(d)}</p></div></details><details><summary>Your ads course</summary><div><p>${HELP.course}</p></div></details>
+      <section class="sec more"><h2>${s.live ? "What's next" : "A few things to know along the way"}</h2>
+        ${s.live ? "" : `<details><summary>Reviewing your funnel</summary><div><p>${HELP.reviews(d)}</p></div></details><details><summary>Zapier &amp; your ad budget</summary><div><p>${HELP.costs}</p></div></details>`}
+        <details><summary>${s.live ? "Ad support" : "What happens once your ads go live?"}</summary><div><p>${HELP.support(d)}</p></div></details><details><summary>Your Ads Made Simple course</summary><div><p>${HELP.course}</p></div></details>
         ${s.live ? `<details><summary>Keep working with us</summary><div><p>We can keep managing your ads month to month, build another funnel, help people find you on Google, or plan your marketing with you one-on-one. Email ${mail} and we'll talk through what fits.</p></div></details>` : ""}</section></main>
     <footer class="foot"><div class="in"><p>Questions? Email ${mail}. This page is just for you, so please don't share the link.</p></div></footer>`;
   }
