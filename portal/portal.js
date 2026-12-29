@@ -37,7 +37,7 @@
         if (!done.email) add(D.access, noPlatform(d.platform)
           ? { id: "email", t: "Choose your email platform", d: "Not sure which one to pick? Email us and we'll help you choose.", mail: "Help me choose an email platform" }
           : { id: "email", t: d.lost.email ? `Send your ${kit(d.platform)} invite again` : `Share your ${kit(d.platform)} access`, d: d.lost.email ? "You marked this as shared, but we don't see the invite yet." : `Add ${EMAIL} as a user.`, how: d.directions.email, tick: "I've shared it" });
-        if (!done.facebook && link(d.links.digitalSero)) add(D.access, { id: "facebook", t: "Connect your Facebook account", d: "The link only works once, so open it when you're ready to finish.", open: [["Connect Facebook", d.links.digitalSero]], tick: "I've connected it" });
+        if (!done.facebook && link(d.links.digitalSero)) add(D.access, { id: "facebook", t: "Connect your Meta ad account (Facebook and Instagram)", d: "This gives us access to set up your ads, not to your personal Facebook profile. The link only works once, so open it when you're ready to finish.", open: [["Connect Meta ad account", d.links.digitalSero]], tick: "I've connected it" });
       }
       if (on.direction && !done.direction && !d.talk) add(D.directionDue, { id: "direction", t: "Approve your lead magnet direction", d: "This is the idea, the title, and who it's for. You'll review the finished wording later.", open: [["Open your direction", d.links.direction]], form: "direction", go: "Send feedback" });
       if (on.lm && !done.revisions) {
@@ -81,9 +81,15 @@
   };
   const HELP = {
     reviews: d => `You get one round of revisions on your lead magnet and emails. Make your changes right in the files we share, then use the form on this page to tell us you're done. After your funnel is ready, you have ${d.dates.editsDue ? "until " + long(d.dates.editsDue) : "a couple of days"} to send any edits to your pages and ads.`,
-    costs: "You'll need a paid Zapier plan unless you're on GoHighLevel. A monthly plan lets you pause it in months you aren't running ads. Your ad spend is paid directly to Meta, and we recommend starting around $5 a day.",
-    support: d => `Ad support runs by email${d.dates.adsOn && d.dates.recap ? `, from the day your ads go live through your recap${" on " + long(d.dates.recap)}` : ""}. We'll help with performance, spend, audiences, Meta reviews, and making sure your new subscribers reach your email platform. Priscilla replies within one business day.`,
-    course: `Your step-by-step ads course is ready whenever you are. It covers reading your results and making simple edits. <a href="https://tools.whitneybateson.com/ads/course-login/" target="_blank" rel="noopener noreferrer">Go to Ads Made Simple</a>. Can't remember your login? Email us and we'll help.`
+    costs: `You'll need a paid Zapier plan unless you're on GoHighLevel. Zapier sends the people who sign up through your ads to your email platform.</p>
+      <p>Zapier offers monthly and yearly plans. If you don't already have Zapier, we recommend the monthly plan, so you can pause it in the months you know you won't be running ads. Your Ads Made Simple course also has ideas for using Zapier in other parts of your business, so you can get more out of what you're paying for.</p>
+      <p>Your ad spend is separate and paid directly to Meta. We recommend starting at $5 a day.`,
+    support: d => `Ad support runs by email${d.dates.adsOn && d.dates.recap ? `, from the day your ads go live through your recap on ${long(d.dates.recap)}` : ""}. We'll help you understand how your ads are performing, answer questions if Meta flags an ad, and make sure your new subscribers are reaching your email platform. Priscilla replies within one business day.</p>
+      <p>Your funnel has one campaign, one audience, and three ads. At $5 a day, you'll typically see about 1 to 8 new subscribers a day, depending on your cost per lead.</p>
+      <p>We recommend leaving your ads, audience, and budget as they are until 300 to 400 people have signed up. That can take a few months, but it gives you enough information to decide what to change. For that reason, ad support doesn't include new ads, new audiences, or edits to your campaign once it's live.`,
+    course: `Your step-by-step ads course is ready whenever you are. It covers reading your results and making simple edits.</p>
+      <p>Your username is the email address you used to purchase your funnel. Your password is your last name, starting with a lowercase letter.</p>
+      <p><a href="https://tools.whitneybateson.com/ads/course-login/" target="_blank" rel="noopener noreferrer">Go to Ads Made Simple</a>. If you have trouble logging in, email us and we'll help.`
   };
 
   // The four dates that are hers: [step, date, what to do, done?]
@@ -158,7 +164,7 @@
     const ds = dates(d, s);
 
     const card = s.live ? `<h2>Everything lives in your Command Center</h2><p>Your lead magnet, pages, emails, and ads are all there, with short videos that show you how each piece works.</p>${cc ? `<div class="bt" style="margin-top:18px">${btn("Open your Command Center", cc, 1)}</div>` : ""}
-        ${support ? `<p style="margin-top:18px"><b>Ad support is on through ${long(d.dates.recap)}.</b> Questions about performance, spend, or leads? Email ${mail}.</p>` : ""}`
+        ${support ? `<p style="margin-top:18px"><b>Ad support is on through ${long(d.dates.recap)}.</b> Questions about your results or your new subscribers? Email ${mail}.</p>` : ""}`
       : n ? `<h2>Here's what we need from you</h2><p class="due${s.late ? " late" : ""}">${!s.due ? "" : s.late ? `This was due <b>${long(s.due)}</b>. Please send it as soon as you can. Your live date may need to move to the next opening in our schedule.` : s.due === s.today ? `Due by the end of the day <b>today</b>` : `By the end of the day <b>${long(s.due)}</b>`}</p><ul class="acts">${s.acts.map(a => action(a, d)).join("")}</ul>`
       : `<h2>Nothing needed from you right now</h2><p>${s.quiet.join("")}</p>`;
 
